@@ -11,4 +11,7 @@ COPY static ./static
 
 # Railway mounts the volume here so decisions.json survives deploys
 ENV DATA_DIR=/data
+
+# Railway injects $PORT; fall back to 8080 so a local `docker run` also works.
 EXPOSE 8080
+CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8080}"]
