@@ -35,6 +35,27 @@ drops any value that isn't `keep` / `drop` / `unsure`.
 
 ---
 
+## Client-directed exclusions
+
+Items the client has ruled out of migration can be hidden from the default list so
+the reviewer stops re-reading them. They are **not deleted** — they stay in the
+data, stay searchable, and stay decidable via the **"Show excluded"** toggle.
+
+| Group | Count | Reason |
+|---|---|---|
+| Quick Tips (`childproofingexperts.com`) | 471 | Excluded per Colleen's migration instructions — Quick Tips. |
+
+How it works: `EXCLUDED_IDS` holds the item ids and `EXCLUDE_GROUPS` holds the
+reason per group. At load, matching items are stamped with `excludeGroup`, which
+`matches()` uses to filter them out unless the toggle is on. Progress and the
+"reviewed" count are scoped to non-excluded items, so the bar reflects real
+remaining work. Flagging is by id only — no item data is rewritten, and existing
+decisions are untouched.
+
+To add a group: extend `EXCLUDE_GROUPS` and append its ids to `EXCLUDED_IDS`.
+
+---
+
 ## Deploy to Railway
 
 1. **Get the code into a repo (or upload it).** Either push this folder to a
